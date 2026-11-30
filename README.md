@@ -13,6 +13,8 @@ Learn the foundations, prepare for interviews, and ship to production, with ever
 [![References verified](https://img.shields.io/badge/references-88%20verified-0F766E.svg)](REFERENCES.md)
 [![Facts verified](https://img.shields.io/badge/facts%20verified-Nov%202026-4F46E5.svg)](REFERENCES.md)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![Readers](https://hits.sh/github.com/Parv17k/tabular-foundation-models-handbook.svg?label=readers&color=4F46E5)](https://hits.sh/github.com/Parv17k/tabular-foundation-models-handbook/)
+[![GitHub stars](https://img.shields.io/github/stars/Parv17k/tabular-foundation-models-handbook?style=social)](https://github.com/Parv17k/tabular-foundation-models-handbook/stargazers)
 
 [**Start learning**](#learning-paths) · [**Chapters**](#chapters) · [**Interview prep**](08_interview_prep/README.md) · [**Production playbook**](10_production_problems_playbook/README.md) · [**Decision guide**](cheatsheets/decision_guide.md) · [**References**](REFERENCES.md)
 
