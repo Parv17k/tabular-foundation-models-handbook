@@ -144,41 +144,6 @@ This is a starting heuristic, not a rule. The row thresholds reflect stated mode
 
 ---
 
-## Results you can reproduce on a laptop
-
-All numbers below come from the handbook's own scripts, run on an Apple M1 CPU. They are illustrative single runs, not benchmarks.
-
-| Experiment | Script | Result |
-|---|---|---|
-| TFM vs. early-stopped GBDT, no tuning | [`02/.../01_first_tfm.py`](02_tabpfn_and_in_context_learning/code/01_first_tfm.py) | Log loss **0.063** (TabICL) vs. 0.149 (GBDT) |
-| A PFN built from scratch, about 2.5 minutes of pretraining | [`02/.../03_tiny_pfn_from_scratch.py`](02_tabpfn_and_in_context_learning/code/03_tiny_pfn_from_scratch.py) | 0.862 accuracy on 30 unseen datasets, with zero gradient steps |
-| The wrong split inflates scores | [`04/.../02_split_strategies.py`](04_data_engineering_and_preprocessing/code/02_split_strategies.py) | Random split overstates TFM AUC by **+0.19** on grouped data |
-| Leakage creates signal from noise | [`04/.../01_leakage_demo.py`](04_data_engineering_and_preprocessing/code/01_leakage_demo.py) | AUC **0.87** on a pure-noise target; 0.50 when done correctly |
-| A KV cache for online serving | [`05/.../04_kv_cache_speedup.py`](05_overcoming_scale_limits/code/04_kv_cache_speedup.py) | About **21×** faster repeated predictions, identical outputs |
-| Retrieval chooses better context | [`05/.../03_retrieval_context.py`](05_overcoming_scale_limits/code/03_retrieval_context.py) | AUC 0.949 → **0.968** at the same context budget |
-| Well-calibrated regression intervals | [`06/.../04_regression_uncertainty.py`](06_evaluation_interpretability_and_tuning/code/04_regression_uncertainty.py) | 80% intervals cover **77.9%** (TFM) vs. 60.8% (GBDT quantile models) |
-| AUC is not profit | [`09/.../01_decision_value.py`](09_industry_applications/code/01_decision_value.py) | Calibrated TFM captures **95%** of oracle campaign profit; uncalibrated GBDT 65% |
-| One model, many tenants | [`09/.../02_many_small_datasets.py`](09_industry_applications/code/02_many_small_datasets.py) | One TFM beats 20 per-tenant GBDTs: mean AUC **0.823** vs 0.781 |
-| Model generations improve | [`03/.../01_model_generations.py`](03_the_modern_tabular_landscape/code/01_model_generations.py) | TabICL v1 → v2 cuts log loss by **32%** on a hard task |
-| Conformal guarantees hold | [`06/.../02_calibration_and_conformal.py`](06_evaluation_interpretability_and_tuning/code/02_calibration_and_conformal.py) | Target 90% coverage, observed **90.3%** |
-| Distillation for latency | [`07/.../01_distill_to_gbdt.py`](07_production_and_mlops_at_scale/code/01_distill_to_gbdt.py) | About **130×** faster student; accuracy trade-off reported honestly |
-
----
-
-## Quickstart
-
-```bash
-git clone https://github.com/Parv17k/tabular-foundation-models-handbook.git
-cd tabular-foundation-models-handbook
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-python 02_tabpfn_and_in_context_learning/code/01_first_tfm.py
-```
-
-Scripts use the `# %%` cell format: they open as notebooks in VS Code, PyCharm and Jupyter (via [jupytext](https://jupytext.readthedocs.io/)) and also run as plain scripts. They default to TabICL (BSD-3-Clause, weights download automatically). Set `HANDBOOK_TFM=tabpfn` to use TabPFN, which asks you to accept its license on first use ([Chapter 02 §8](02_tabpfn_and_in_context_learning/README.md)).
-
----
-
 ## Editorial standards
 
 This field moves monthly, and a handbook is only useful if it can be trusted.
