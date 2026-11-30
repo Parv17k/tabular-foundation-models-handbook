@@ -1,0 +1,33 @@
+name: smoke-test
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"   # weekly: catch upstream API changes
+jobs:
+  run-scripts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements.txt
+      - name: Run CPU-friendly chapter scripts
+        run: |
+          python 01_tabular_foundations/code/01_gbdt_baseline.py
+          python 01_tabular_foundations/code/02_inductive_bias_demo.py
+          python 02_tabpfn_and_in_context_learning/code/01_first_tfm.py
+          python 04_data_engineering_and_preprocessing/code/01_leakage_demo.py
+          python 04_data_engineering_and_preprocessing/code/02_split_strategies.py
+          python 04_data_engineering_and_preprocessing/code/04_time_split.py
+          python 06_evaluation_interpretability_and_tuning/code/02_calibration_and_conformal.py
+          python 07_production_and_mlops_at_scale/code/02_serve_fastapi.py
+          python 07_production_and_mlops_at_scale/code/03_drift_monitor.py
+          python 09_industry_applications/code/01_decision_value.py
+      - name: Release tests
+        run: |
+          pip install pytest
+          pytest -q 07_production_and_mlops_at_scale/tests

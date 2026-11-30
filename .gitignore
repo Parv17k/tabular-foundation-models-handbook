@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.tabpfn_fit
+*.ckpt
+*.safetensors
+.DS_Store
+07_production_and_mlops_at_scale/tests/golden_predictions.json
+.idea/

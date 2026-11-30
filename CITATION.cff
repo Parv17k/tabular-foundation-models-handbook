@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this handbook, please cite it, and also cite the original papers listed in REFERENCES.md."
+title: "Tabular Foundation Models: From Zero-Shot Baselines to Production Scale"
+type: software
+authors:
+  - name: "The Tabular Foundation Models Handbook contributors"
+version: 1.0.0
+date-released: 2026-11-29
+license: MIT
+keywords:
+  - tabular foundation models
+  - TabPFN
+  - TabICL
+  - in-context learning
+  - MLOps

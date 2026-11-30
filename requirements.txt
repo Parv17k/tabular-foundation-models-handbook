@@ -1,0 +1,24 @@
+# Core (all chapters, laptop CPU)
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+scikit-learn>=1.5          # TargetEncoder, HistGradientBoosting with categorical support
+lightgbm>=4.3
+xgboost>=2.0
+catboost>=1.2
+pyarrow>=15                 # parquet contexts (Ch. 07)
+
+# Tabular foundation models
+torch>=2.2
+tabicl>=2.2                 # BSD-3-Clause; weights auto-download from Hugging Face
+# tabpfn>=10              # optional: uncomment to use TabPFN (license acceptance on first use)
+
+# Interpretability & serving (Ch. 06-07)
+shap>=0.45
+fastapi>=0.110
+uvicorn>=0.29
+httpx>=0.27                 # FastAPI TestClient
+pytest>=8                   # release tests (Ch. 07)
+
+# Notebook-style editing of the "# %%" scripts
+jupytext>=1.16
